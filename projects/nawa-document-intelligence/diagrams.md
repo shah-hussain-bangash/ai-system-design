@@ -2,7 +2,7 @@
 
 Historical reference for portal **v0.6.6** at `6ab697bf155ee9ef61deae7cecf81382718c846e`. The local service topology also reflects the Compose work at `b461012`. The browser preview has a different deployment. See the [case study](README.md) for the revision map.
 
-The browser sends untrusted input to the API. Only the API and worker access SQL and original files in this design. The API owns case transitions. The worker owns extraction attempts under a lease. The reviewer makes a decision inside NAWA. No diagram here represents an ERP purchase.
+The browser sends untrusted input to the API. Only the API and worker access SQL and original files in this design. The API owns case transitions. The API background task and polling worker can both claim extraction under a database lease in `6ab697b`. The reviewer makes a decision inside NAWA. No diagram here represents an ERP purchase.
 
 ## NAWA bilingual quotation review
 
@@ -16,7 +16,7 @@ NAWA connects extracted fields to source pages. A separate reviewer decides on t
 
 ### Local deployment
 
-The React portal sends requests through Nginx to FastAPI. A separate worker claims queued jobs and extracts text. PostgreSQL holds job state and review records. A persistent file volume holds the original quotations.
+The React portal sends requests through Nginx to FastAPI. The diagram shows the polling worker. At the [measured revision](bilingual-pilot.md) the upload route also schedules ingestion. The later [worker-only configuration](README.md) separates these paths. PostgreSQL holds job state and review records. A persistent file volume holds the original quotations.
 
 [![Local Compose deployment showing the API, worker, isolated parser and two persistent stores.](../../diagrams/nawa/system-design.png)](../../diagrams/nawa/system-design.png)
 

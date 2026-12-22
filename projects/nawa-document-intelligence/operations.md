@@ -36,6 +36,8 @@ Proposed targets are at most **one hour of lost writes** and **two hours to veri
 
 ## Recorded observations
 
-[Text PDF pilot and interruption drill](text-pilot.md) · 30 synthetic uploads, 150 case reads and one separate worker recovery. The 39.88-second client outlier remains unexplained. OCR capacity is still an assumption.
+[Bilingual pilot](bilingual-pilot.md) · Five demo roles, 30 independently scheduled PDFs and 150 reads. One separate interrupted scan recovered in 303.42 seconds.
+
+[Text PDF pilot and interruption drill](text-pilot.md) · 30 synthetic uploads, 150 case reads and one separate worker recovery. The 39.88-second client outlier remains unexplained. This earlier run excluded OCR.
 
 The historical [local verification report](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/7da11e21fc778430e557db4fb3fc0a0c5d5d0194/portal/PORTFOLIO-VERIFICATION-20261201.md) records 6.74 seconds to readiness after an API/worker restart and 35.88 seconds for source pause, capture and resumption. The latter excludes restoring the destination. The private report and [case study](README.md) describe a small rehearsal. Neither timing measures production failover or the proposed load.

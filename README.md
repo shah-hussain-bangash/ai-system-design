@@ -32,6 +32,6 @@ The [synthetic contract](projects/enterprise-ai-procurement/README.md) accepts a
 
 The API owns access and review. The worker can retry parsing under a lease. SQL records alone cannot restore the uploaded originals. This historical local design uses portal v0.6.6 and the Compose revision documented in the [case study](projects/nawa-document-intelligence/README.md).
 
-[Editable source](diagrams/nawa/NAWA-Architecture-v3.drawio) · [Five diagram views](projects/nawa-document-intelligence/diagrams.md) · [Design decisions](projects/nawa-document-intelligence/decisions.md) · [Measured queue and recovery timings](projects/nawa-document-intelligence/text-pilot.md) · [Pilot assumptions and restore plan](projects/nawa-document-intelligence/operations.md)
+[Editable source](diagrams/nawa/NAWA-Architecture-v3.drawio) · [Five diagram views](projects/nawa-document-intelligence/diagrams.md) · [Design decisions](projects/nawa-document-intelligence/decisions.md) · [Bilingual workload and recovery](projects/nawa-document-intelligence/bilingual-pilot.md) · [Pilot assumptions and restore plan](projects/nawa-document-intelligence/operations.md)
 
 Application owners maintain their respective implementations. This repository contains the decision analysis and a standalone contract example. Owner-reported measurements and proposed operating targets are identified separately.

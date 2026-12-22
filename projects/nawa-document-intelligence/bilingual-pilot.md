@@ -1,6 +1,6 @@
 # NAWA · Bilingual ingestion and worker restart
 
-[Loopback HTTP and field accuracy](#loopback-http-and-field-accuracy) · [OCR page limit](#follow-up--six-page-ocr-limit)
+[Arabic scan release decision](arabic-scan-review.md) · [Loopback HTTP and field accuracy](#loopback-http-and-field-accuracy) · [OCR page limit](#follow-up--six-page-ocr-limit)
 
 **Keep the current queue for the pilot.** All three measured p95 targets held in this local run. A claimed job still took about five minutes to recover. Monitor time under lease separately from queue wait. This run gives no reason to add a broker or shorten the lease.
 
@@ -50,7 +50,7 @@ Queue wait p95 was 22.28 ms, processing to either status 6.63 s and case reads 6
 
 ## Loopback HTTP and field accuracy
 
-**Keep Arabic scans under manual review.** All 30 scans reached ready and returned source-bound drafts. Every Arabic draft still lacked all six requested fields. Enforce field checks separately from page coverage and HTTP status.
+**Keep Arabic scans under manual review.** The [rendering investigation](arabic-scan-review.md) reproduced this historical result and found a fixture defect. All 30 scans reached ready and returned source-bound drafts. Every Arabic draft still lacked all six requested fields. Enforce field checks separately from page coverage and HTTP status.
 
 | Synthetic scans | Fields expected | Exact | Wrong value | Missing | Clean text exact |
 | --- | ---: | ---: | ---: | ---: | ---: |

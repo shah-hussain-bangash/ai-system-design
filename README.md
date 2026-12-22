@@ -4,7 +4,7 @@
 
 I design AI systems that let people check the source of an answer, control what an agent can do and recover when a service fails.
 
-[NAWA diagrams](#nawa-bilingual-quotation-review) · [Architecture decisions](#three-design-decisions) · [Engineering evidence](#engineering-evidence)
+[NAWA diagrams](#nawa-bilingual-quotation-review) · [Review API](#review-api) · [Architecture decisions](#three-design-decisions) · [Engineering evidence](#engineering-evidence)
 
 ## NAWA bilingual quotation review
 
@@ -23,6 +23,18 @@ The React portal sends requests through Nginx to FastAPI. A separate worker clai
 [![Local Compose deployment showing the API, worker, isolated parser and two persistent stores.](diagrams/nawa/system-design.png)](diagrams/nawa/system-design.png)
 
 The public demo runs inline OCR with temporary SQLite storage. It demonstrates the review workflow. The diagram above describes the separate local Docker Compose setup.
+
+### Review API
+
+What happens if a reviewer clicks **Approve** twice, or a supplier replaces a quotation while the review is open?
+
+[![FastAPI checks the reviewer, handles repeated decisions, validates current evidence and commits the decision.](diagrams/nawa/review-api.png)](diagrams/nawa/review-api.png)
+
+[Editable Draw.io diagram](diagrams/nawa/NAWA-Review-API.drawio) · [Portal architecture and scope](projects/nawa-document-intelligence/README.md)
+
+The arrows show the path for a pending review. A matching retry of a completed decision returns the case immediately. A conflicting retry returns HTTP 409. If two reviewers submit at once, the API checks that the approval is still pending and the case revision still matches before committing. A conflicting update rolls back.
+
+This view documents the portal v0.6.6 decision handler at revision `6ab697b`. Approval is simulated. No purchase order is sent.
 
 ## Three design decisions
 

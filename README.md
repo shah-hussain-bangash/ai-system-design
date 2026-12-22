@@ -4,7 +4,7 @@
 
 I design AI systems that let people check the source of an answer, control what an agent can do and recover when a service fails.
 
-[NAWA diagrams](#nawa-bilingual-quotation-review) · [Review API](#review-api) · [Architecture decisions](#three-design-decisions) · [Engineering evidence](#engineering-evidence)
+[NAWA diagrams](#nawa-bilingual-quotation-review) · [Review API](#review-api) · [Data model](#data-model) · [Architecture decisions](#three-design-decisions) · [Engineering evidence](#engineering-evidence)
 
 ## NAWA bilingual quotation review
 
@@ -35,6 +35,19 @@ What happens if a reviewer clicks **Approve** twice, or a supplier replaces a qu
 The arrows show the path for a pending review. A matching retry of a completed decision returns the case immediately. A conflicting retry returns HTTP 409. If two reviewers submit at once, the API checks that the approval is still pending and the case revision still matches before committing. A conflicting update rolls back.
 
 This view documents the portal v0.6.6 decision handler at revision `6ab697b`. Approval is simulated. No purchase order is sent.
+
+### Data model
+
+If a supplier submits version 3 of a quote, a report based on version 2 must still identify the earlier evidence. The case stores the document IDs and version numbers in JSON. The application checks them before accepting a review decision.
+
+[![Eight selected NAWA tables showing evidence versions, extractions, workflow runs, approvals and audit events.](diagrams/nawa/data-model.png)](diagrams/nawa/data-model.png)
+
+[Editable Draw.io data model](diagrams/nawa/NAWA-Data-Model.drawio) · [Portal architecture](projects/nawa-document-intelligence/README.md)
+
+- **Solid lines** show composite foreign keys. Each child references its parent by ID and tenant. A document can have several versions, with a unique number per document.
+- **Dashed lines** show how the application associates records. A unique index on `approvals.run_id` allows at most one approval per run. The API writes the case reference into the audit event when recording a decision.
+
+This diagram covers selected fields from the portal v0.6.6 models at `6ab697b`. The source repository is private.
 
 ## Three design decisions
 

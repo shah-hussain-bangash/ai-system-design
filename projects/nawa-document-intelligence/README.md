@@ -1,5 +1,9 @@
 # NAWA Document Intelligence architecture
 
+[Review API contract](review-api.md) · [Decision records](decisions.md) · [Workload and recovery plan](operations.md) · [Diagram gallery](diagrams.md)
+
+**Reading guide.** The review and extraction paths below describe portal v0.6.6 at `6ab697b`. The diagrams are explanatory views of that historical design. The deployment and recovery reports each identify their own revision. Private references require access. The public eligibility example is a separate synthetic projection.
+
 [Public project portfolio](https://github.com/shah-hussain-bangash/nawa-document-intelligence-portfolio) · [Live NAWA demo](https://nawa-document-intelligence-demo.onrender.com/)
 
 The application source repository is private. Pinned code, CI runs, and detailed reports linked to it require access. The summaries below preserve the dates, revisions, and scope of the recorded work.

@@ -4,6 +4,8 @@
 
 What evidence should a system require before it accepts a quotation, dispatches a purchase request or promotes a model? These studies trace decisions to implementation boundaries, tested examples and open acceptance work.
 
+**[60-second walkthrough (MP4)](media/walkthrough.mp4)** · [Transcript](media/walkthrough.md) · [When to scale OCR](projects/nawa-document-intelligence/operations.md#when-would-a-second-worker-pay-off) · [Why defer a broker?](projects/nawa-document-intelligence/decisions.md#rejected-for-this-pilot--broker-plus-transactional-outbox)
+
 | Problem | Design choice | Evidence and limits |
 | --- | --- | --- |
 | [NAWA · A supplier changes a quote](projects/nawa-document-intelligence/review-api.md) | Bind review to source versions and claim a pending decision conditionally. Conflicts require another read. | [Synthetic evaluation](https://github.com/shah-hussain-bangash/nawa-document-intelligence-portfolio/blob/main/evidence/bilingual-quotation-evaluation.md) improved from 33 to 43 exact fields out of 54, with 11 withheld. Separate historical handler review, no live approval. |

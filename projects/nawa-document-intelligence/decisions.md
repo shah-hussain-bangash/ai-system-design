@@ -10,6 +10,12 @@ Review, evidence access and case state need a shared transaction and one team ca
 
 The worker must recover accepted uploads. An in-memory queue loses pending work on restart. A separate broker adds delivery semantics and a second store to reconcile. SQL leases keep status beside document metadata and allow bounded retry. Polling competes with review traffic and stalled workers can accumulate work even while HTTP stays healthy. Measure lease expiry, lock wait and oldest queued age. Compare a broker plus transactional outbox if queue age exceeds 60 seconds in three peak windows and SQL contention is the cause. Broker failover and multi-worker fairness are unverified.
 
+### Rejected for this pilot · broker plus transactional outbox
+
+A broker could isolate bursts and let consumers scale separately. At the [assumed peak](operations.md#when-would-a-second-worker-pay-off), adding a broker leaves a 40-second OCR worker just as slow. It also requires outbox publication, duplicate handling and replay monitoring. Retain SQL leases while parsing is the bottleneck.
+
+**Reopen the decision** if the oldest job exceeds 60 seconds in three peak windows and tracing attributes slow case reads to queue polling or locking despite spare worker capacity. Replay the same bursts with an outbox and broker. Require p95 case reads below 500 ms, p95 queue wait below 30 seconds and no lost jobs or duplicate published results after interrupting a consumer. Until then the alternative remains untested.
+
 ## 03 · Keep original bytes outside the database
 
 One host can mount the same persistent volume in the API and worker. Database blobs simplify snapshot ownership but enlarge SQL restores. Object storage adds a network and permission boundary. A volume keeps local retrieval simple at the price of coordinated snapshots. Lost bytes cannot be reconstructed from metadata. Revisit before a second host, or when rehearsed restore exceeds two hours. Require version, checksum and permission parity before moving. Object-store recovery is untested.

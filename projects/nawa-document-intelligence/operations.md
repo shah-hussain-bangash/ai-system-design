@@ -10,7 +10,13 @@
 | Queue | Peak 2 documents/minute for 15 minutes. Aim for p95 wait under 30 seconds. Investigate oldest queued age over 60 seconds. | Sample enqueue to claim and oldest unclaimed job alongside heartbeat. A stopped worker can leave HTTP healthy. |
 | Requests | Proposed p95 under 500 ms for case reads and 2 seconds for comparison. Under 1% unexpected 5xx per day. | Separate expected 4xx, timeouts and low-volume raw counts. Track review conflicts and abstentions independently. |
 
-At 15 seconds per item one serial worker could process **4 documents/minute** before contention. If scans push the mean to 40 seconds, capacity falls to **1.5/minute**. A 15-minute peak at 2/minute leaves roughly eight documents queued. Measure the mix before adding capacity.
+## When would a second worker pay off?
+
+**Planning scenario only.** Five active users submit 30 PDFs over 15 minutes. At 15 seconds per PDF, one serial worker can process four per minute before contention. If scans push service time to 40 seconds, capacity falls to 1.5/minute. Roughly eight PDFs remain at the end of the burst, or about five minutes of work with no new arrivals. That misses the 30-second p95 queue-wait target.
+
+**Estimated correction cost.** Assume 2,200 PDFs/month, 20% needing an extra three minutes of correction and an illustrative internal rate of AED 90/hour. That is 22 hours, or **AED 1,980/month** (AED 0.90 per PDF). Halving the correction rate would free 11 hours valued at AED 990. This excludes routine review, infrastructure and operations. It is a sensitivity estimate, not a provider quote or realized saving.
+
+**Decision.** If p95 wait exceeds 30 seconds in three comparable peaks, check OCR CPU, SQL lock waits and disk latency. Trial a second worker only with compute headroom and safe lease recovery. Two workers at 40 seconds each could handle three PDFs/minute if they do not contend. Keep the change only if replay meets the wait target without duplicate results or slower case reads. Extra workers alone do not reduce correction cost. [Why defer a broker?](decisions.md#02--store-ingestion-work-in-sql)
 
 ## Growth and cost
 

@@ -35,7 +35,17 @@ python -B tools/check_links.py
 | Procurement integration, `94e282d` | The separate synthetic adapter requires USD, resolves a supplier and computes tax rounded half-up to cents before adding it to net. Its Windows walkthrough concerns a synthetic USD receiver. |
 | NEXUS [Business v1 schema](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/be0383df7001c6ceff77a6727669a4e06fdd7cbe/contracts/nexus-business-v1.openapi.json) and [runtime model](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/be0383df7001c6ceff77a6727669a4e06fdd7cbe/backend/nexus/schemas.py), `be0383d` | Purchase arguments require USD, positive two-place amount, supplier ID and purpose. |
 
-NAWA and integration source revisions above are private. The offline AED path has no common currency with this receiver. A synthetic USD fixture tests the gate only. Do not retry AED as USD. A native AED contract would require versioned receiver and NEXUS changes with reconciliation tests. No downstream rules changed here.
+NAWA and integration source revisions above are private. The offline AED path has no common currency with this receiver. A synthetic USD fixture tests the gate only. Do not retry AED as USD.
+
+**Recommended for owner approval** — add native AED support through a separately versioned purchase and receipt contract. Keep Business v1 USD-only. Preserving the quotation currency avoids introducing exchange-rate risk into a review whose purpose is to bind the exact financial amount. The cost is coordinated receiver, NEXUS and integration changes.
+
+| Owner | Evidence needed before enabling AED |
+| --- | --- |
+| Procurement and finance | Approve AED settlement, precision in fils, VAT calculation, rounding order, totals and reconciliation rules. Confirm the destination can settle in AED. |
+| Receiver and NEXUS | Agree a new contract version. Require actor, tenant, approved amount and currency to match the stored request and returned effect. Test conflicting repeats and lost responses using the same operation ID. |
+| Integration owner | Bind the reviewed source version, amount, currency, supplier, destination and contract version to one immutable request. Exercise USD regression cases, AED-native receipts and mixed-currency rejection in an approved sandbox. |
+
+**Hold conditions.** Missing sign-off, an older receiver or a currency mismatch must stop the request. An uncertain effect requires authoritative lookup before another attempt. Do not fall back to USD or change the label. If native settlement is unavailable, return to finance for an explicit conversion policy with the provenance requirements below. No conversion policy is authorized here.
 
 If finance authorizes conversion, the integration owner must preserve original amount, currency and source version, approved rate provider and quote ID, pair and direction, effective time, expiry, rounding rule and precision, converted amount and approval reference. Finance must specify when to round and how to treat tax and residuals. Never infer an FX policy from the existing tax rule. Block missing, expired or inconsistent provenance. A changed quote requires a new review. No FX path is implemented.
 

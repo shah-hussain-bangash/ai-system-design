@@ -4,7 +4,7 @@
 
 I design AI systems that let people check the source of an answer, control what an agent can do and recover when a service fails.
 
-[NAWA diagrams](#nawa-bilingual-quotation-review) · [Review API](#review-api) · [Data model](#data-model) · [Architecture decisions](#three-design-decisions) · [Engineering evidence](#engineering-evidence)
+[NAWA diagrams](#nawa-bilingual-quotation-review) · [PDF pipeline](#document-processing-pipeline) · [Review API](#review-api) · [Data model](#data-model) · [Architecture decisions](#three-design-decisions) · [Engineering evidence](#engineering-evidence)
 
 ## NAWA bilingual quotation review
 
@@ -23,6 +23,23 @@ The React portal sends requests through Nginx to FastAPI. A separate worker clai
 [![Local Compose deployment showing the API, worker, isolated parser and two persistent stores.](diagrams/nawa/system-design.png)](diagrams/nawa/system-design.png)
 
 The public demo runs inline OCR with temporary SQLite storage. It demonstrates the review workflow. The diagram above describes the separate local Docker Compose setup.
+
+### Document processing pipeline
+
+Consider a two-page supplier quotation. The first page contains selectable text and the second is a scanned price sheet. NAWA reads the first page directly and attempts OCR on the second when the tools, language packs and page budget allow it.
+
+[![PDF intake, page-level OCR fallback, document readiness, bilingual field extraction and analyst review.](diagrams/nawa/document-pipeline.png)](diagrams/nawa/document-pipeline.png)
+
+[Editable Draw.io pipeline](diagrams/nawa/NAWA-Document-Pipeline.drawio) · [Portal architecture](projects/nawa-document-intelligence/README.md)
+
+| What the portal finds | What happens next |
+| --- | --- |
+| A page still has no text | The document stays in `needs_ocr`. Retry processing or supply readable text before requesting a draft. |
+| The document changed since the analyst opened it | The draft request returns HTTP 409. Refresh and review the current version. |
+| Two labelled net amounts disagree | The draft flags the amount as ambiguous and leaves the value blank. The analyst checks the page evidence. |
+| All required values appear clear | The analyst still checks the original before comparison. An independent reviewer decides on the case. |
+
+This diagram follows the local portal at revision `6ab697b`. Its quotation extractor matches Arabic and English labels using rules. It does not call an LLM or infer arbitrary table layouts.
 
 ### Review API
 

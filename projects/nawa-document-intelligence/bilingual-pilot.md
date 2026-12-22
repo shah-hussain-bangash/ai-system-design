@@ -21,7 +21,26 @@ Nearest-rank p95 uses 30 documents and 150 reads overall. Seven or eight documen
 - **Resources.** Host CPU averaged 22.28% and peaked at 88.3%. Peak summed process-tree resident memory was 413 MiB, excluding Docker PostgreSQL. The shared Windows host also ran a separate restart drill. These are sampled observations.
 - **Recovery.** A temporary database trigger simulated a missed API background claim for one additional scan. After removing it, the harness stopped a real worker after claim and started its replacement. Reclaim took 302.12 s from first claim. Ready was observed 303.42 s from termination, with two attempts, one version and one completion event. This drill is excluded from the latency table.
 
-The slowest client call was 2.02 s. The [earlier 39.88 s delay](text-pilot.md) remains unexplained. Trace request receipt, file writes, commits and response completion while testing denser scans near the six-page OCR limit. Comparison latency, daily error rate, identity changes, backup restore and cost savings remain unmeasured.
+The slowest client call was 2.02 s. The [earlier 39.88 s delay](text-pilot.md) remains unexplained. Comparison latency, daily error rate, identity changes, backup restore and cost savings remain unmeasured.
+
+## Follow-up · Six-page OCR limit
+
+**Check page coverage before using extracted evidence.** In a second 15-minute run on the same portal revision, every upload returned HTTP 202 and recorded one processing event. Only 26 of 30 reached ready. Each scan contained twelve alternating Arabic and English lines per page. All documents were padded to 2 MiB.
+
+| PDF type | Ready | Needs OCR | Median claim to terminal status |
+| --- | ---: | ---: | ---: |
+| Digital English, ten pages | 18 | 0 | 0.20 s |
+| Bilingual scan, five pages | 4 | 0 | 5.47 s |
+| Bilingual scan, six pages | 4 | 0 | 6.59 s |
+| Bilingual scan, seven pages | 0 | 4 | 6.44 s |
+
+The seventh scanned page stayed empty in all four cases. Processing ended at `needs_ocr` as expected. Adding workers would leave the per-document limit unchanged. Retain the limit pending a quality and resource test with representative scans. Populated text alone says nothing about field accuracy.
+
+Queue wait p95 was 22.28 ms, processing to either status 6.63 s and case reads 69.54 ms. All 150 reads matched their role-specific baselines. All three latency targets held despite four incomplete documents.
+
+**Upload investigation.** The slowest digital control took 373 ms. The slowest scan sent its final response body to the in-process client at 36 ms. The client returned after 6.68 s because it waited for background work. This explains the new sample only. The original 39.88 s stall did not recur. Keep stage timings and collect host scheduling data if it returns.
+
+[Procedure and intervals](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/5f51e3481fd0df2b03dfc135c2d609d11e1d1780/scripts/portal_workload/TRACE.md) · [Retained observations](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/5f51e3481fd0df2b03dfc135c2d609d11e1d1780/scripts/portal_workload/trace.json) · [Offline checks](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/5f51e3481fd0df2b03dfc135c2d609d11e1d1780/scripts/portal_workload/check_trace.py) require owner access. These are local measurements. NAWA hosted verification remains blocked and human reproduction is pending.
 
 [Proposed targets](operations.md) · [Diagram scope](diagrams.md) · [Human review status](../../verification.md)
 

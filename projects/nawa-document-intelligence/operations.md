@@ -36,6 +36,8 @@ Proposed targets are at most **one hour of lost writes** and **two hours to veri
 
 ## Recorded observations
 
+[OCR limit and upload timing](bilingual-pilot.md#follow-up--six-page-ocr-limit) · Four seven-page scans reached `needs_ocr` despite meeting latency targets. Count incomplete documents separately.
+
 [Bilingual pilot](bilingual-pilot.md) · Five demo roles, 30 independently scheduled PDFs and 150 reads. One separate interrupted scan recovered in 303.42 seconds.
 
 [Text PDF pilot and interruption drill](text-pilot.md) · 30 synthetic uploads, 150 case reads and one separate worker recovery. The 39.88-second client outlier remains unexplained. This earlier run excluded OCR.

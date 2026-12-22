@@ -1,7 +1,43 @@
-# AI System Design
+# Enterprise AI Architecture
 
-Reference architectures, design decisions, failure behavior and scaling assumptions for AI portfolio projects.
+**Shah Hussain Bangash** · Dubai, UAE · [GitHub profile](https://github.com/shah-hussain-bangash) · [LinkedIn](https://www.linkedin.com/in/shah-hussain-bangash-8b3b87141/)
 
-## Development projects
+I design AI systems that let people check the source of an answer, control what an agent can do and recover when a service fails.
 
-1. [NAWA Document Intelligence](projects/nawa-document-intelligence/README.md)
+[NAWA diagrams](#nawa-bilingual-quotation-review) · [Architecture decisions](#three-design-decisions) · [Engineering evidence](#engineering-evidence)
+
+## NAWA bilingual quotation review
+
+A procurement analyst needs to compare Arabic and English quotations. If a supplier revises a price, how can the reviewer tell which document supported the original decision?
+
+NAWA connects extracted fields to source pages. A separate reviewer decides on the current revision. Completed reports retain the source versions used in that review.
+
+[![Analyst checks a quotation, NAWA presents source evidence and an independent reviewer records a decision.](diagrams/nawa/review-workflow.png)](diagrams/nawa/review-workflow.png)
+
+[Editable Draw.io source](diagrams/nawa/NAWA-Architecture-v3.drawio) · [Technical case study](projects/nawa-document-intelligence/README.md) · [Synthetic demo](https://nawa-document-intelligence-demo.onrender.com/)
+
+### Local deployment
+
+The React portal sends requests through Nginx to FastAPI. A separate worker claims queued jobs and extracts text. PostgreSQL holds job state and review records. A persistent file volume holds the original quotations.
+
+[![Local Compose deployment showing the API, worker, isolated parser and two persistent stores.](diagrams/nawa/system-design.png)](diagrams/nawa/system-design.png)
+
+The public demo runs inline OCR with temporary SQLite storage. It demonstrates the review workflow. The diagram above describes the separate local Docker Compose setup.
+
+## Three design decisions
+
+| Decision | Benefit | Cost or failure case |
+| --- | --- | --- |
+| Tie decisions to document revisions | Reviewers can trace a result to the evidence they saw. | Changed inputs can require another review. |
+| Give workers time-limited job leases | An interrupted job can be retried without accepting stale output. | Retry limits and ownership checks add coordination work. |
+| Store original files separately from SQL records | Reports can refer to exact source files. | Recovery requires both stores. Restoring SQL alone loses the source documents. |
+
+## Engineering evidence
+
+| Project | Question to investigate | Evidence and scope |
+| --- | --- | --- |
+| [NAWA](https://github.com/shah-hussain-bangash/nawa-document-intelligence-portfolio) | When should extraction leave a field blank? | [Synthetic evaluation](https://github.com/shah-hussain-bangash/nawa-document-intelligence-portfolio/blob/main/evidence/bilingual-quotation-evaluation.md) · Exact matches rose from 33 to 43 across 54 field slots. The candidate withheld 11 values. |
+| [NEXUS AI Control](https://github.com/shah-hussain-bangash/nexus-ai-control) | What happens if access changes after approval? | [Dispatch decision and tests](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/main/docs/ADR-DISPATCH-REVALIDATION.md) · The worker rechecks permissions and the tool contract before execution. |
+| [Private GPU Inference](https://github.com/shah-hussain-bangash/private-gpu-inference-platform) | Can a responding service still fail a quality check? | [Local RTX 3080 rehearsal](https://github.com/shah-hussain-bangash/private-gpu-inference-platform/blob/c145f1ebe37da2f8f8274fec49ba32453f67fdd0/docs/RTX3080-WORKSTATION-REHEARSAL.md) · All 80 synthetic streaming probes completed. The separate bilingual quality check failed. |
+
+These results describe local rehearsals and synthetic examples. Production acceptance and business impact require separate evidence.

@@ -36,6 +36,8 @@ Proposed targets are at most **one hour of lost writes** and **two hours to veri
 
 ## Recorded observations
 
+[Loopback HTTP and field accuracy](bilingual-pilot.md#loopback-http-and-field-accuracy) · All 150 case reads matched. All 15 Arabic scans reached ready with six missing fields each. Track missing fields by language alongside latency.
+
 [OCR limit and upload timing](bilingual-pilot.md#follow-up--six-page-ocr-limit) · Four seven-page scans reached `needs_ocr` despite meeting latency targets. Count incomplete documents separately.
 
 [Bilingual pilot](bilingual-pilot.md) · Five demo roles, 30 independently scheduled PDFs and 150 reads. One separate interrupted scan recovered in 303.42 seconds.

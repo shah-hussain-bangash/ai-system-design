@@ -1,5 +1,7 @@
 # NAWA · Bilingual ingestion and worker restart
 
+[Loopback HTTP and field accuracy](#loopback-http-and-field-accuracy) · [OCR page limit](#follow-up--six-page-ocr-limit)
+
 **Keep the current queue for the pilot.** All three measured p95 targets held in this local run. A claimed job still took about five minutes to recover. Monitor time under lease separately from queue wait. This run gives no reason to add a broker or shorten the lease.
 
 On 22 December 2026, five demo roles shared one test tenant on historical portal [`6ab697b`](https://github.com/shah-hussain-bangash/nawa-document-intelligence/commit/6ab697bf155ee9ef61deae7cecf81382718c846e). An analyst and admin alternated 30 scheduled uploads over 15 minutes. All five roles read a separate unchanged case 50 ms after each scheduled submission. The driver scheduled arrivals independently of prior responses. Each 2 MiB PDF had two short pages and padding. Scans contained images only.
@@ -45,3 +47,20 @@ Queue wait p95 was 22.28 ms, processing to either status 6.63 s and case reads 6
 [Proposed targets](operations.md) · [Diagram scope](diagrams.md) · [Human review status](../../verification.md)
 
 **Owner access required** for the [NAWA procedure and environment](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/45b5e365a71ba6b0e39c00d56edaed87188a3c46/scripts/portal_workload/README.md), [harness](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/45b5e365a71ba6b0e39c00d56edaed87188a3c46/scripts/portal_workload/workload.py), [peak observations](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/45b5e365a71ba6b0e39c00d56edaed87188a3c46/scripts/portal_workload/peak.json), [restart record](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/45b5e365a71ba6b0e39c00d56edaed87188a3c46/scripts/portal_workload/restart.json) and [offline checks](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/45b5e365a71ba6b0e39c00d56edaed87188a3c46/scripts/portal_workload/check.py). The public eligibility demo runs independently.
+
+## Loopback HTTP and field accuracy
+
+**Keep Arabic scans under manual review.** All 30 scans reached ready and returned source-bound drafts. Every Arabic draft still lacked all six requested fields. Enforce field checks separately from page coverage and HTTP status.
+
+| Synthetic scans | Fields expected | Exact | Wrong value | Missing | Clean text exact |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 15 English | 90 | 90 | 0 | 0 | 90 |
+| 15 Arabic | 90 | 0 | 0 | 90 | 90 |
+
+The six fields were supplier, net amount, currency, tax percentage, delivery days and validity date. Every English value cited the expected page. The clean-text control bypassed rendering and OCR. A separate Arabic example showed reversed labels and a missing tax line. Inspect rendered pages, word order and field parsing with an Arabic reader before changing extraction rules.
+
+This third 15-minute run used HTTP/1.1 over local TCP with HTTPX and Uvicorn on the same Windows host. Five demo roles shared one tenant. All 150 reads matched their own case baselines. At p95, uploads returned HTTP 202 in 59.39 ms, queue wait was 16.84 ms, processing took 1.23 s and case reads took 40.49 ms. Draft requests took 19.76 ms at p95.
+
+These are two-page generated scans with repeated layouts and Western numerals. The results establish neither accuracy on independent templates nor deployed capacity. NAWA hosted verification remains blocked. Human reproduction is pending.
+
+[Procedure](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ca97ab83a9b670a13cbd8c01111576f4854b6d20/scripts/portal_workload/HTTP.md) · [Synthetic observations](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ca97ab83a9b670a13cbd8c01111576f4854b6d20/scripts/portal_workload/http.json) · [Scoring code](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/ca97ab83a9b670a13cbd8c01111576f4854b6d20/scripts/portal_workload/score_http.py) require owner access.

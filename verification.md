@@ -8,6 +8,32 @@ The comparison below covers the public reference only. The example uses syntheti
 | [Contract commit](https://github.com/shah-hussain-bangash/ai-system-design/commit/dfbdc9098909904d4b5b35840332a47d4a8e64ce) | Clean Windows checkout, CPython 3.14.8 | 15/15 tests passed and all three demo outcomes matched. 60 inline targets checked. [Hosted run](https://github.com/shah-hussain-bangash/ai-system-design/actions/runs/51018450195) |
 | [NAWA study commit](https://github.com/shah-hussain-bangash/ai-system-design/commit/b0a9e43df5ead13576d76b8a1df21c604687ccc1) | Clean Windows checkout, CPython 3.14.8 | 15/15 tests passed and all three demo outcomes matched. 94 inline targets checked. No private portal tests run. |
 
+## Final portfolio revision
+
+[Main after PR #4](https://github.com/shah-hussain-bangash/ai-system-design/commit/e05e97553b67fca1651a350d452f88f0bdaa14d9) · [Successful main CI](https://github.com/shah-hussain-bangash/ai-system-design/actions/runs/51021479328) · [Final candidate](https://github.com/shah-hussain-bangash/ai-system-design/commit/a790940d298700933716eb57ba313b97f9089a47) · [Candidate CI](https://github.com/shah-hussain-bangash/ai-system-design/actions/runs/51019321493)
+
+The main merge and the final candidate have identical Git trees. The verification note and currency recommendation were added afterwards. CI reruns the demo, unit tests and link checker for subsequent revisions.
+
+Retargeted checks passed for [the NAWA study](https://github.com/shah-hussain-bangash/ai-system-design/actions/runs/51021182136) and [the complete hub](https://github.com/shah-hussain-bangash/ai-system-design/actions/runs/51021373017).
+
+### Independent automated reproduction · 22 December 2026
+
+A separate automated reviewer followed the root README in a fresh detached checkout of `a790940d298700933716eb57ba313b97f9089a47` on Windows AMD64, PowerShell 5.1, Git 2.56.0.windows.4 and CPython 3.14.8. The reviewer verified the SHA and a clean working tree before and after. All three commands exited 0 without additional packages.
+
+| Check | Observed result |
+| --- | --- |
+| Demo | `accept ready_for_purchase_review`, `unresolved missing_evidence`, `reject unsupported_currency` |
+| Unit tests | 15 of 15 passed in 0.001 s. This is a fixture run, not a performance benchmark. |
+| Documentation | 100 inline targets checked. Remote content and availability were not tested. |
+
+This was a separate automated pass on the same workstation, without human sign-off. The draft's seven cases are part of the 15, not seven additional guarantees.
+
+### Acceptance still belongs with the applications
+
+- **NAWA** — test real identity changes, simultaneous decisions and interruption after commit against the target database.
+- **NEXUS and procurement integration** — obtain receiver and finance approval before any AED change. Reconcile a lost response against the authorized receiver's ledger. [Currency decision](projects/enterprise-ai-procurement/README.md)
+- **Private GPU** — run a fresh bilingual quality challenge and demonstrate rollback under representative device pressure.
+
 Use the [root commands](README.md) for the current checkout. CI uses Python 3.12 on Ubuntu. The [link check](tools/check_links.py) verifies inline relative targets and simple heading fragments. For HTTPS references it checks syntax only. Private implementation references require access. No link check establishes service availability.
 
 ## What a reviewer can change

@@ -1,0 +1,33 @@
+# Arabic quotation scans · Release decision
+
+**Keep manual review in place.** One of the held-out variants produced 4% tax from an 8% source. Its page citation was correct. A correct citation cannot verify a financial value.
+
+## Why the initial result changed
+
+The [original HTTP study](bilingual-pilot.md#loopback-http-and-field-accuracy) scored 0/90 on 15 generated Arabic scans. The fixture generator had reordered Arabic text before a renderer applied right-to-left layout a second time. The reversed label appeared in OCR word data before normalization.
+
+A paired offline replay reproduced all 30 original PDF hashes and outputs. Applying layout once improved the Arabic result to **56/90 exact**, with 34 withheld and zero incorrect. English stayed at 90/90. Clean text stayed at 90/90 for each language. This isolates a fixture defect on the historical portal. It does not measure a production OCR upgrade.
+
+Tax and validity still scored 0/15 each in that corrected Arabic group. One OCR line lost its percent sign and a date changed order. The parser withheld both. Do not infer a rate or silently reorder an ambiguous date.
+
+## Separate evaluation
+
+Before scoring, the [acceptance plan](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/a43aea8ca1d20571cff26fd1f538a922b1eca553/scripts/portal_workload/PLAN.md) required zero incorrect values, correct cited pages and at least 90% exact per financial or validity field in each language group. The [synthetic stress set](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/a43aea8ca1d20571cff26fd1f538a922b1eca553/scripts/portal_workload/SCANS.md) used six existing held-out sources distinct from development, six rotations and four Arabic-Indic rerenders. These are correlated variants. The sources had been used in earlier NAWA studies.
+
+| Field | Exact | Wrong | Withheld | Correct page / returned |
+| --- | ---: | ---: | ---: | ---: |
+| Net amount | 2 | 0 | 14 | 2/2 |
+| Currency | 7 | 0 | 9 | 7/7 |
+| Tax | 3 | 1 | 12 | 4/4 |
+| Validity date | 3 | 0 | 13 | 3/3 |
+| Delivery days | 2 | 1 | 13 | 3/3 |
+| Supplier | 10 | 0 | 6 | 10/10 |
+| **Total** | **27** | **2** | **67** | **29/29** |
+
+**Failed.** OCR changed 19 days to 6 on an Arabic original and 8% to 4% on a mixed-language numeral variant. Normalization retained the incorrect digits. The historical parser accepted both plausible values. All 36 rotated slots were withheld. Clean text matched 96/96. Each stress case had one page, so page accuracy was a weak check.
+
+## Approval boundary
+
+The [newer portal proposal](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/4058994c84f45f4229128de0666b2384e4a25c25/portal/EXPLICIT-QUOTATION-VALUES.md) removes prefilled quote values and requires explicit tax and currency alongside amount, validity and delivery. Missing inputs returned 422. Stored incomplete quotations returned 409 before comparison or a simulated decision, even with a matching snapshot. Existing materialized defaults still need owner review. No external purchase was attempted.
+
+Locally, 421 integration tests and the web build passed. The separate evaluation suite passed 25 integrity and regression tests. Its quality gate failed as required. NAWA hosted verification is blocked. Independent bilingual review remains pending. Review the original images and word order, then use a fresh blind set before reconsidering release. [Stage evidence](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/a43aea8ca1d20571cff26fd1f538a922b1eca553/scripts/portal_workload/scan-evidence.zip) and NAWA implementation links require owner access.

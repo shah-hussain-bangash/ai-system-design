@@ -4,6 +4,18 @@
 
 **Independent bilingual review is pending.** NAWA local revision ef0b83cecc55 prepares 48 shuffled synthetic pages for offline transcription without predictions or expected values. A coordinator checks disagreements against each image. No response has been collected. This exercise can identify fixture errors. Supplier acceptance needs separately authorized documents and independent labels.
 
+## Local integration check · 23 December 2026
+
+| Check | Observed result | Decision |
+|---|---|---|
+| Portal integration | 447 passed, one warning in 170.50 seconds | Local compatibility only |
+| Workload regression | 53 passed and five projection replays completed | Saved examples are reproducible |
+| Web application | Offline dependency install and build passed | No deployment |
+| Saved sequence quality | 10 wrong and 312 withheld among 432 Arabic fields | Keep financial entry manual |
+| [Hosted portal run](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/51269491734) | Failed with zero recorded job steps | Cause unconfirmed |
+
+Windows and CPython 3.12.15. The isolated Git tree `5faaa3158f91d43888c8c3e4854e25f356b54503` combined the [portal candidate](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/56) plus local audit `f00a9a2b5e55`, workload scripts `ef0b83cecc55` based on [the evaluation PR](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/54), and the three dependency files from [PR #57](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/57) at `3965fd12d1e3`. Verified the PyJWT 2.15.1 import using a separate package directory over the existing test environment. A clean install from the full locks, hosted runner execution and production identity remain unverified. All changes stayed local. Earlier counts below describe their own revisions.
+
 ## Why the initial result changed
 
 The [original HTTP study](bilingual-pilot.md#loopback-http-and-field-accuracy) scored 0/90 on 15 generated Arabic scans. The fixture generator had reordered Arabic text before a renderer applied right-to-left layout a second time. The reversed label appeared in OCR word data before normalization.
@@ -41,6 +53,9 @@ The [follow-up portal change](https://github.com/shah-hussain-bangash/nawa-docum
 Replaying 76 archived inputs through the draft projection withheld all 380 protected slots. The replay used saved OCR text from correlated fixtures. A fresh paired diagnostic reproduced the earlier scores. **Recognition quality still failed.** Local validation passed 430 integration tests with one warning and the web build. Independent bilingual review and NAWA hosted verification remain outstanding.
 
 An offline check of a synthetic snapshot flagged all 22 quotes, including two deliberately missing amounts. AED and 5% VAT also matched legitimate fixture values. Treat matches as review leads only. Prioritize pending decisions and compare each with the pinned source before correction. No real quotation was assessed or changed.
+
+<details>
+<summary>Eight follow-up experiments and their limitations</summary>
 
 ## Rotation study and integration check
 
@@ -89,3 +104,5 @@ Keep manual entry. Direct draft projection cleared both wrong predictions. NAWA 
 Reading complete number strings recovered 34 of 144 fresh synthetic Arabic amounts versus three for the digit classifier. It also introduced five wrong amounts. Across all 432 Arabic fields, the sequence reader made 17 errors compared with three for the digit classifier. A 12% rate became 2% even though the surviving digit scored highly at two image scales.
 
 Keep manual entry. The [portal projection](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/56) cleared all 27 wrong predictions across archived and fresh trials. The reader remains offline. NAWA local revision 48392cbb6abb records the paired results and reproduction commands in scripts/portal_workload/SEQUENCE.md.
+
+</details>

@@ -75,3 +75,9 @@ The portal candidate cleared all eight wrong predictions in direct draft project
 A warmed CPU benchmark on the same synthetic crops measured median recognition times of 4.84 ms for Tesseract and 87.41 ms for the stroke reader. Tesseract returned 80 wrong Arabic tax rates and only six exact Arabic values across 432 fields. All 144 English controls matched. These are isolated crop times with the language supplied. Neither reader met the Arabic criteria.
 
 Keep manual entry. Direct projection through the [portal candidate](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/56) cleared all 80 wrong structured predictions. NAWA local revision 203187b52208 records model hashes, raw readings and the timing procedure in scripts/portal_workload/PRETRAINED.md. No independent human acceptance is implied.
+
+## Neural reader and confidence limits
+
+A locally trained glyph reader matched 107 of 432 Arabic fields on reused crops and withheld the rest. In a second synthetic trial it changed tax 14 to 64 and a 2035 date to 2025. Both errors passed three readings of the same image. Those readings share a model and cannot provide independent confirmation.
+
+Keep manual entry. Direct draft projection cleared both wrong predictions. NAWA local revision b43155426e58 records the training procedure and results in scripts/portal_workload/NEURAL.md. Independent bilingual acceptance remains pending.

@@ -57,3 +57,9 @@ The registered-font result cannot establish supplier-document accuracy. NAWA loc
 Two readers processed the same 48 synthetic forms in two unfamiliar fonts. Expanding the reference fonts increased exact fields from 56 to 160 of 192. Incorrect outputs also rose from 2 to 13. Both readers misread the same 12% tax as 13%. The glyph trace showed ٢ read as ٣ before normalization. Agreement and a plausible tax rate would both have missed the error.
 
 **Reject automatic use.** The [portal candidate](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/56) cleared 192/192 structured fields in a direct draft projection replay. Routing and live approvals were outside this check. NAWA local commit `6c4ab57a7da9` records the paired results in `scripts/portal_workload/CROSS-FONT.md`. Independent bilingual review is pending.
+
+## Why the numeral correction stays offline
+
+Checking upper strokes corrected 13 known ٢/٣ errors on replay, but also withheld 12 previously correct fields. On fresh naturally spaced synthetic Arabic tokens in two unfamiliar fonts, exact values fell from 94/96 to 40/96 with no wrong emissions in either arm. All 48 reduced-resolution Arabic tokens were withheld by the candidate. The test supplied each field crop and type.
+
+In a separate experiment on familiar fonts, doubling the native rendering size raised candidate matches from 66/96 to 90/96. This cannot establish recovery from already degraded scans. Keep manual entry and require independent transcription before reconsidering the decision. NAWA local revision `d22e1f520225` records both trials in `scripts/portal_workload/NUMERALS.md`.

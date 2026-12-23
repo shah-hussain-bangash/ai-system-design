@@ -69,3 +69,9 @@ In a separate experiment on familiar fonts, doubling the native rendering size r
 Keep manual entry. Grayscale comparison recovered 46/48 withheld development values but misread four values on 216 fresh Arabic crops. A second rule could veto a prediction without changing it. On another 216 Arabic crops, both readers agreed on four errors, including tax 13 read as 12. Shared segmentation and recognition can produce the same error twice.
 
 The portal candidate cleared all eight wrong predictions in direct draft projection tests. These synthetic checks do not establish live approval safety or bilingual acceptance. See NAWA local revision 44046f5e4a00, scripts/portal_workload/LOW-RES.md.
+
+## Pretrained line OCR and financial risk
+
+A warmed CPU benchmark on the same synthetic crops measured median recognition times of 4.84 ms for Tesseract and 87.41 ms for the stroke reader. Tesseract returned 80 wrong Arabic tax rates and only six exact Arabic values across 432 fields. All 144 English controls matched. These are isolated crop times with the language supplied. Neither reader met the Arabic criteria.
+
+Keep manual entry. Direct projection through the [portal candidate](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/56) cleared all 80 wrong structured predictions. NAWA local revision 203187b52208 records model hashes, raw readings and the timing procedure in scripts/portal_workload/PRETRAINED.md. No independent human acceptance is implied.

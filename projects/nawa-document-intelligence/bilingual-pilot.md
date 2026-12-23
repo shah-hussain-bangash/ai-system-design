@@ -1,0 +1,28 @@
+# NAWA · Bilingual ingestion and worker restart
+
+**Keep the current queue for the pilot.** All three measured p95 targets held in this local run. A claimed job still took about five minutes to recover. Monitor time under lease separately from queue wait. This run gives no reason to add a broker or shorten the lease.
+
+On 22 December 2026, five demo roles shared one test tenant on historical portal [`6ab697b`](https://github.com/shah-hussain-bangash/nawa-document-intelligence/commit/6ab697bf155ee9ef61deae7cecf81382718c846e). An analyst and admin alternated 30 scheduled uploads over 15 minutes. All five roles read a separate unchanged case 50 ms after each scheduled submission. The driver scheduled arrivals independently of prior responses. Each 2 MiB PDF had two short pages and padding. Scans contained images only.
+
+## Observed latency in milliseconds
+
+| Cohort | PDFs | Queue p95 | Processing p95 | Upload client p95 | Case read p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| English digital | 8 | 12.33 | 262.75 | 307.81 | 182.20 |
+| Arabic digital | 7 | 19.34 | 234.10 | 305.97 | 65.34 |
+| English scan | 7 | 21.72 | 1,959.00 | 2,020.39 | 110.81 |
+| Arabic scan | 8 | 26.99 | 1,340.41 | 1,387.75 | 125.07 |
+| **All** | **30** | **21.72** | **1,373.87** | **1,414.69** | **125.07** |
+| Proposed target | | <30,000 | <45,000 | — | <500 |
+
+Nearest-rank p95 uses 30 documents and 150 reads overall. Seven or eight documents per cohort make the processing p95 equal to that cohort's maximum. Database triggers measured enqueue to claim and claim to ready before commit. The in-process client waits for background work. The upload route and polling worker could both claim jobs. These results cannot isolate worker capacity.
+
+- **Integrity.** 30/30 reached ready on attempt one, with one version and one completion event each. Both pages used the expected route and had text. All 150 reads returned HTTP 200 and matched their role-specific baseline. This does not establish field accuracy, approval consistency under writes or exactly-once delivery.
+- **Resources.** Host CPU averaged 22.28% and peaked at 88.3%. Peak summed process-tree resident memory was 413 MiB, excluding Docker PostgreSQL. The shared Windows host also ran a separate restart drill. These are sampled observations.
+- **Recovery.** A temporary database trigger simulated a missed API background claim for one additional scan. After removing it, the harness stopped a real worker after claim and started its replacement. Reclaim took 302.12 s from first claim. Ready was observed 303.42 s from termination, with two attempts, one version and one completion event. This drill is excluded from the latency table.
+
+The slowest client call was 2.02 s. The [earlier 39.88 s delay](text-pilot.md) remains unexplained. Trace request receipt, file writes, commits and response completion while testing denser scans near the six-page OCR limit. Comparison latency, daily error rate, identity changes, backup restore and cost savings remain unmeasured.
+
+[Proposed targets](operations.md) · [Diagram scope](diagrams.md) · [Human review status](../../verification.md)
+
+**Owner access required** for the [NAWA procedure and environment](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/45b5e365a71ba6b0e39c00d56edaed87188a3c46/scripts/portal_workload/README.md), [harness](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/45b5e365a71ba6b0e39c00d56edaed87188a3c46/scripts/portal_workload/workload.py), [peak observations](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/45b5e365a71ba6b0e39c00d56edaed87188a3c46/scripts/portal_workload/peak.json), [restart record](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/45b5e365a71ba6b0e39c00d56edaed87188a3c46/scripts/portal_workload/restart.json) and [offline checks](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/45b5e365a71ba6b0e39c00d56edaed87188a3c46/scripts/portal_workload/check.py). The public eligibility demo runs independently.

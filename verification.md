@@ -8,7 +8,15 @@ The comparison below covers the public reference only. The example uses syntheti
 | [Contract commit](https://github.com/shah-hussain-bangash/ai-system-design/commit/dfbdc9098909904d4b5b35840332a47d4a8e64ce) | Clean Windows checkout, CPython 3.14.8 | 15/15 tests passed and all three demo outcomes matched. 60 inline targets checked. [Hosted run](https://github.com/shah-hussain-bangash/ai-system-design/actions/runs/51018450195) |
 | [NAWA study commit](https://github.com/shah-hussain-bangash/ai-system-design/commit/b0a9e43df5ead13576d76b8a1df21c604687ccc1) | Clean Windows checkout, CPython 3.14.8 | 15/15 tests passed and all three demo outcomes matched. 94 inline targets checked. No private portal tests run. |
 
-## Final portfolio revision
+## Walkthrough and pilot
+
+[Main after PR #6](https://github.com/shah-hussain-bangash/ai-system-design/commit/53b4c9a5e6f927c993d82d20558ef280120eca78) · [Successful main CI](https://github.com/shah-hussain-bangash/ai-system-design/actions/runs/51026519016) · [Transcript](media/walkthrough.md)
+
+A fresh Windows checkout with CPython 3.14.8 passed 15/15 tests, reproduced all three outcomes below and checked 118 inline targets. The [local NAWA measurements](projects/nawa-document-intelligence/text-pilot.md) used a separate application checkout and database. The public demo remains offline.
+
+**Human reproduction pending.** No reviewer has been arranged. An independent person should follow the [README](README.md#run-the-eligibility-example) from a clean checkout and record the commit, environment, command results, confusing steps and any discrepancies before signing off.
+
+## Portfolio baseline after PR #4
 
 [Main after PR #4](https://github.com/shah-hussain-bangash/ai-system-design/commit/e05e97553b67fca1651a350d452f88f0bdaa14d9) · [Successful main CI](https://github.com/shah-hussain-bangash/ai-system-design/actions/runs/51021479328) · [Final candidate](https://github.com/shah-hussain-bangash/ai-system-design/commit/a790940d298700933716eb57ba313b97f9089a47) · [Candidate CI](https://github.com/shah-hussain-bangash/ai-system-design/actions/runs/51019321493)
 

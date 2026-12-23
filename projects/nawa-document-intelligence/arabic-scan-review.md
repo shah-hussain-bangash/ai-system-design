@@ -81,3 +81,9 @@ Keep manual entry. Direct projection through the [portal candidate](https://gith
 A locally trained glyph reader matched 107 of 432 Arabic fields on reused crops and withheld the rest. In a second synthetic trial it changed tax 14 to 64 and a 2035 date to 2025. Both errors passed three readings of the same image. Those readings share a model and cannot provide independent confirmation.
 
 Keep manual entry. Direct draft projection cleared both wrong predictions. NAWA local revision b43155426e58 records the training procedure and results in scripts/portal_workload/NEURAL.md. Independent bilingual acceptance remains pending.
+
+## Sequence decoding and missing digits
+
+Reading complete number strings recovered 34 of 144 fresh synthetic Arabic amounts versus three for the digit classifier. It also introduced five wrong amounts. Across all 432 Arabic fields, the sequence reader made 17 errors compared with three for the digit classifier. A 12% rate became 2% even though the surviving digit scored highly at two image scales.
+
+Keep manual entry. The [portal projection](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/56) cleared all 27 wrong predictions across archived and fresh trials. The reader remains offline. NAWA local revision 48392cbb6abb records the paired results and reproduction commands in scripts/portal_workload/SEQUENCE.md.

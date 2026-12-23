@@ -51,3 +51,9 @@ The [portal candidate](https://github.com/shah-hussain-bangash/nawa-document-int
 Keep manual entry mandatory. A local fixed-form reader scored 95/96 on development fields but only 24/96 on 24 synthetic pages in an unseen font. It withheld 72 fields, including every Arabic field, because it could not reliably identify the rows or digits. A separate experiment registered the font and sizes in advance and used 24 new pages. It returned 93 exact values and withheld two Arabic taxes and one date. Neither run emitted a wrong value on its sample. Both failed the per-field release criteria.
 
 The registered-font result cannot establish supplier-document accuracy. NAWA local revision `c54215e75888` preserves the images, crops, trace data and scoring procedure in `scripts/portal_workload/FIELD-CROPS.md`. No portal behavior changed. Independent bilingual validation remains pending.
+
+## Why agreement is insufficient for scanned amounts
+
+Two readers processed the same 48 synthetic forms in two unfamiliar fonts. Expanding the reference fonts increased exact fields from 56 to 160 of 192. Incorrect outputs also rose from 2 to 13. Both readers misread the same 12% tax as 13%. The glyph trace showed ٢ read as ٣ before normalization. Agreement and a plausible tax rate would both have missed the error.
+
+**Reject automatic use.** The [portal candidate](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/56) cleared 192/192 structured fields in a direct draft projection replay. Routing and live approvals were outside this check. NAWA local commit `6c4ab57a7da9` records the paired results in `scripts/portal_workload/CROSS-FONT.md`. Independent bilingual review is pending.

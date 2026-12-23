@@ -2,6 +2,8 @@
 
 **Keep manual review in place.** One of the held-out variants produced 4% tax from an 8% source. Its page citation was correct. A correct citation cannot verify a financial value.
 
+**Independent bilingual review is pending.** NAWA local revision ef0b83cecc55 prepares 48 shuffled synthetic pages for offline transcription without predictions or expected values. A coordinator checks disagreements against each image. No response has been collected. This exercise can identify fixture errors. Supplier acceptance needs separately authorized documents and independent labels.
+
 ## Why the initial result changed
 
 The [original HTTP study](bilingual-pilot.md#loopback-http-and-field-accuracy) scored 0/90 on 15 generated Arabic scans. The fixture generator had reordered Arabic text before a renderer applied right-to-left layout a second time. The reversed label appeared in OCR word data before normalization.

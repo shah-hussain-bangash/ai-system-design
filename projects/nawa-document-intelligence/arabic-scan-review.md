@@ -63,3 +63,9 @@ Two readers processed the same 48 synthetic forms in two unfamiliar fonts. Expan
 Checking upper strokes corrected 13 known ٢/٣ errors on replay, but also withheld 12 previously correct fields. On fresh naturally spaced synthetic Arabic tokens in two unfamiliar fonts, exact values fell from 94/96 to 40/96 with no wrong emissions in either arm. All 48 reduced-resolution Arabic tokens were withheld by the candidate. The test supplied each field crop and type.
 
 In a separate experiment on familiar fonts, doubling the native rendering size raised candidate matches from 66/96 to 90/96. This cannot establish recovery from already degraded scans. Keep manual entry and require independent transcription before reconsidering the decision. NAWA local revision `d22e1f520225` records both trials in `scripts/portal_workload/NUMERALS.md`.
+
+## Low-resolution scans
+
+Keep manual entry. Grayscale comparison recovered 46/48 withheld development values but misread four values on 216 fresh Arabic crops. A second rule could veto a prediction without changing it. On another 216 Arabic crops, both readers agreed on four errors, including tax 13 read as 12. Shared segmentation and recognition can produce the same error twice.
+
+The portal candidate cleared all eight wrong predictions in direct draft projection tests. These synthetic checks do not establish live approval safety or bilingual acceptance. See NAWA local revision 44046f5e4a00, scripts/portal_workload/LOW-RES.md.
